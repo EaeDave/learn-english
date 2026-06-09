@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referência: mensagens de erro em inglês</title>
+  <style>
+    :root { --ink:#172033; --muted:#5d6b82; --paper:#fffdf7; --line:#dde3ee; --accent:#2457c5; --soft:#eef4ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:#f5f7fb; }
+    main { max-width:860px; margin:0 auto; padding:42px 22px 64px; }
+    article { background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:34px; box-shadow:0 18px 50px rgba(23,32,51,.08); }
+    h1 { margin:0 0 10px; font-size:clamp(2rem,4vw,3rem); line-height:1.05; }
+    h2 { margin-top:30px; padding-top:22px; border-top:1px solid var(--line); }
+    code { background:var(--soft); color:#173f9f; padding:.12rem .35rem; border-radius:6px; }
+    table { width:100%; border-collapse:collapse; margin-top:14px; }
+    th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); font-size:.9rem; }
+    .card { border:1px solid var(--line); border-radius:16px; padding:16px; background:#fff; margin:14px 0; }
+    .formula { font-size:1.15rem; font-weight:750; color:var(--accent); }
+    @media print { body { background:white; } main { padding:0; } article { box-shadow:none; border:0; } }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <h1>Referência: mensagens de erro</h1>
+    <p>Use esta página quando encontrar erros curtos em terminal, docs ou ferramentas.</p>
+
+    <h2>Algoritmo de leitura</h2>
+    <div class="card">
+      <p class="formula">1. Status → 2. Objeto → 3. Motivo</p>
+      <p>Primeiro descubra se algo falhou, faltou, ou não pôde acontecer.</p>
+    </div>
+
+    <h2>Palavras de status</h2>
+    <table>
+      <thead><tr><th>Inglês</th><th>Leitura útil</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>cannot</code> / <code>can't</code></td><td>não consegue</td><td><code>Cannot find module.</code></td></tr>
+        <tr><td><code>failed</code></td><td>falhou</td><td><code>Build failed.</code></td></tr>
+        <tr><td><code>missing</code></td><td>faltando</td><td><code>Missing file.</code></td></tr>
+        <tr><td><code>required</code></td><td>obrigatório/necessário</td><td><code>Password is required.</code></td></tr>
+        <tr><td><code>invalid</code></td><td>inválido</td><td><code>Invalid token.</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Conectores de causa</h2>
+    <table>
+      <thead><tr><th>Inglês</th><th>Sentido</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>because</code></td><td>porque</td><td><code>Build failed because tests failed.</code></td></tr>
+        <tr><td><code>due to</code></td><td>por causa de / devido a</td><td><code>Login failed due to invalid token.</code></td></tr>
+        <tr><td><code>before</code></td><td>antes de</td><td><code>Install dependencies before running tests.</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Modelo</h2>
+    <div class="card">
+      <p><code>Login failed due to invalid token.</code></p>
+      <p><strong>Status:</strong> failed. <strong>Objeto:</strong> Login. <strong>Motivo:</strong> invalid token.</p>
+      <p>Leitura útil: “O login falhou porque o token é inválido.”</p>
+    </div>
+  </article>
+</main>
+</body>
+</html>
