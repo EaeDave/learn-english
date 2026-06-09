@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 0001 — Leia a ação primeiro</title>
+  <style>
+    :root { --ink:#151b2d; --muted:#657187; --bg:#f4f7fb; --paper:#fffdf8; --line:#dfe6f2; --accent:#2258c7; --good:#16803c; --bad:#b42318; --soft:#edf4ff; --warn:#fff4d7; }
+    * { box-sizing: border-box; }
+    body { margin:0; background: radial-gradient(circle at top left, #e7f0ff, var(--bg) 34rem); color:var(--ink); font:17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width: 980px; margin: 0 auto; padding: 40px 22px 70px; }
+    header, section { background: rgba(255,253,248,.94); border:1px solid var(--line); border-radius: 24px; padding: clamp(22px, 4vw, 38px); margin: 18px 0; box-shadow: 0 18px 50px rgba(21,27,45,.08); }
+    h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); line-height: .98; margin:0 0 14px; letter-spacing:-.045em; }
+    h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); line-height:1.1; margin:0 0 12px; letter-spacing:-.025em; }
+    p { margin: 10px 0; }
+    a { color: var(--accent); }
+    code, .pill { background: var(--soft); color:#173f9f; border-radius: 8px; padding: .13rem .42rem; font-weight: 650; }
+    .lede { font-size: 1.2rem; color: var(--muted); max-width: 70ch; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
+    .card { border:1px solid var(--line); border-radius:18px; padding:17px; background:#fff; }
+    .sentence { font-size:1.22rem; font-weight:720; margin:12px 0; }
+    .mark { padding:.08rem .35rem; border-radius:7px; }
+    .verb { background:#dff8e8; color:#09622a; }
+    .thing { background:#e8efff; color:#173f9f; }
+    .detail { background:#fff0c2; color:#7a4b00; }
+    .formula { font-size:1.25rem; font-weight:850; color:var(--accent); }
+    button { appearance:none; border:0; border-radius:14px; background:var(--accent); color:white; font-weight:760; padding:12px 16px; cursor:pointer; }
+    button.secondary { background:#eef2f7; color:var(--ink); border:1px solid var(--line); }
+    button.choice { width:100%; text-align:left; margin:6px 0; background:white; color:var(--ink); border:1px solid var(--line); }
+    button.choice:hover { border-color:var(--accent); }
+    button.choice.correct { border-color:var(--good); background:#effaf3; }
+    button.choice.wrong { border-color:var(--bad); background:#fff0ee; }
+    .feedback { min-height: 2rem; font-weight: 720; margin-top: 10px; }
+    .good { color: var(--good); }
+    .bad { color: var(--bad); }
+    textarea { width:100%; min-height:110px; border:1px solid var(--line); border-radius:14px; padding:14px; font:inherit; background:#fff; }
+    .small { color:var(--muted); font-size:.94rem; }
+    .callout { background:var(--warn); border:1px solid #f3d37b; border-radius:18px; padding:16px; }
+    ol.tight li { margin: 6px 0; }
+    @media print { body { background:white; } main { padding:0; } header, section { box-shadow:none; break-inside:avoid; } button, textarea { display:none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="pill">Inglês para tecnologia · Aula 0001 · Leitura básica</p>
+    <h1>Leia a ação primeiro</h1>
+    <p class="lede">Hoje você aprende uma técnica simples para ler frases curtas de documentação técnica sem traduzir palavra por palavra.</p>
+  </header>
+
+  <section>
+    <h2>Objetivo</h2>
+    <p>Ao final desta aula, você deve conseguir olhar uma frase como <code>Click Save to apply changes</code> e responder:</p>
+    <ol class="tight">
+      <li>Qual é a ação principal?</li>
+      <li>O que recebe essa ação?</li>
+      <li>Existe finalidade, condição ou detalhe?</li>
+    </ol>
+    <p>Isso combina com sua missão: ler docs, mensagens de erro e instruções técnicas com menos dependência de tradução.</p>
+  </section>
+
+  <section>
+    <h2>A regra de hoje</h2>
+    <div class="card">
+      <p class="formula">Verbo primeiro. Tradução depois.</p>
+      <p>Em frases técnicas curtas, o verbo geralmente carrega a instrução ou o problema.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <p class="sentence"><span class="mark verb">Click</span> <span class="mark thing">Save</span> <span class="mark detail">to apply changes</span>.</p>
+        <p><strong>Ação:</strong> click. <strong>Alvo:</strong> Save. <strong>Finalidade:</strong> apply changes.</p>
+      </div>
+      <div class="card">
+        <p class="sentence"><span class="mark verb">Check</span> <span class="mark thing">the logs</span> <span class="mark detail">if the build fails</span>.</p>
+        <p><strong>Ação:</strong> check. <strong>Alvo:</strong> logs. <strong>Condição:</strong> if the build fails.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Três blocos que aparecem muito</h2>
+    <div class="grid">
+      <div class="card"><p><code>to + verbo</code></p><p>Finalidade: “para fazer”.</p><p><code>Run tests to find errors.</code></p></div>
+      <div class="card"><p><code>if</code></p><p>Condição: “se”.</p><p><code>If login fails, reset the password.</code></p></div>
+      <div class="card"><p><code>before</code></p><p>Ordem: “antes de”.</p><p><code>Save before closing the app.</code></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prática 1: encontre a ação</h2>
+    <p>Na frase abaixo, qual palavra é a ação principal?</p>
+    <div class="card">
+      <p class="sentence">Install the extension before restarting VS Code.</p>
+      <button class="choice" data-ok="1">Install</button>
+      <button class="choice" data-ok="0">extension</button>
+      <button class="choice" data-ok="0">before</button>
+      <button class="choice" data-ok="0">restarting</button>
+      <p id="q1" class="feedback"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prática 2: leia por blocos</h2>
+    <p>Separe a frase em ação, alvo e detalhe:</p>
+    <div class="card">
+      <p class="sentence">Open the terminal to run the command.</p>
+      <textarea id="answer" placeholder="Exemplo: ação = ..., alvo = ..., detalhe = ..."></textarea>
+      <p><button id="checkText">Verificar</button> <button class="secondary" id="showModel">Mostrar resposta-modelo</button></p>
+      <p id="q2" class="feedback"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Resposta-modelo</h2>
+    <div id="model" class="card" hidden>
+      <p><strong>Ação:</strong> <code>Open</code> = abrir.</p>
+      <p><strong>Alvo:</strong> <code>the terminal</code> = o terminal.</p>
+      <p><strong>Detalhe/finalidade:</strong> <code>to run the command</code> = para rodar o comando.</p>
+      <p>Leitura natural: “Abra o terminal para rodar o comando.”</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fontes confiáveis para continuar</h2>
+    <p>Esta aula usa uma estratégia prática de leitura e aponta para recursos graduados:</p>
+    <ul>
+      <li><a href="https://learnenglish.britishcouncil.org/free-resources/reading">British Council LearnEnglish: Reading</a> — prática de leitura por nível CEFR.</li>
+      <li><a href="https://www.cambridgeenglish.org/learning-english/activities-for-learners">Cambridge English: Activities for Learners</a> — atividades filtráveis por nível, habilidade e duração.</li>
+      <li><a href="https://dictionary.cambridge.org/grammar/british-grammar/">Cambridge Dictionary: English Grammar Today</a> — explicações gramaticais com exemplos reais.</li>
+    </ul>
+    <div class="callout">
+      <strong>Próximo passo:</strong> quando encontrar uma frase técnica em inglês hoje, traga para mim. Eu ajudo você a separar ação, alvo e detalhe.
+    </div>
+    <p class="small">Referência rápida desta aula: <a href="../reference/0001-reading-tech-docs.html">reference/0001-reading-tech-docs.html</a>.</p>
+  </section>
+</main>
+<script>
+  for (const btn of document.querySelectorAll('button.choice')) {
+    btn.addEventListener('click', () => {
+      for (const b of document.querySelectorAll('button.choice')) b.classList.remove('correct', 'wrong');
+      const ok = btn.dataset.ok === '1';
+      btn.classList.add(ok ? 'correct' : 'wrong');
+      const out = document.getElementById('q1');
+      out.className = 'feedback ' + (ok ? 'good' : 'bad');
+      out.textContent = ok ? 'Certo. “Install” é a instrução principal.' : 'Ainda não. Procure o verbo que manda fazer algo.';
+    });
+  }
+
+  document.getElementById('checkText').addEventListener('click', () => {
+    const text = document.getElementById('answer').value.toLowerCase();
+    const hasAction = text.includes('open');
+    const hasTarget = text.includes('terminal');
+    const hasDetail = text.includes('run') || text.includes('command') || text.includes('comando');
+    const out = document.getElementById('q2');
+    const ok = hasAction && hasTarget && hasDetail;
+    out.className = 'feedback ' + (ok ? 'good' : 'bad');
+    out.textContent = ok ? 'Bom. Você separou os três blocos importantes.' : 'Quase. Sua resposta precisa conter ação: Open, alvo: terminal, detalhe: run the command.';
+  });
+
+  document.getElementById('showModel').addEventListener('click', () => {
+    document.getElementById('model').hidden = false;
+  });
+</script>
+</body>
+</html>
